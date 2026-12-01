@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    @apply h-full bg-zinc-950 text-zinc-100 font-sans antialiased;
+  }
+  * { @apply border-zinc-800; }
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-zinc-700 rounded-full; }
+}
+
+/* Page route transition */
+.page-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.22s ease-out, transform 0.22s ease-out;
+}
+
+/* Stagger delays for list items */
+.stagger-1  { animation-delay: 0ms; }
+.stagger-2  { animation-delay: 40ms; }
+.stagger-3  { animation-delay: 80ms; }
+.stagger-4  { animation-delay: 120ms; }
+.stagger-5  { animation-delay: 160ms; }
+.stagger-6  { animation-delay: 200ms; }
+.stagger-7  { animation-delay: 240ms; }
+.stagger-8  { animation-delay: 280ms; }
+
+/* Respect reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
